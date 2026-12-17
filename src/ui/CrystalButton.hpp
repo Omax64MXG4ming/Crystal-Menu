@@ -4,7 +4,12 @@
 
 using namespace geode::prelude;
 
-class CrystalButton {
+class CrystalButton : public CCNode {
+protected:
+    bool init();
+
+    void onOpen(CCObject*);
+
 public:
-    static CCNode* create(CCNode* parent);
+    static CrystalButton* create();
 };

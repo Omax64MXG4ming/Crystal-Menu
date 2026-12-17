@@ -23,3 +23,10 @@ protected:
 public:
     static CrystalPopup* create();
 };
+
+#include <unordered_map>
+
+std::unordered_map<int, std::string> m_toggleKeys;
+int m_nextToggleId = 1;
+
+void onToggle(CCObject* sender);

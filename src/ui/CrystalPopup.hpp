@@ -30,3 +30,7 @@ std::unordered_map<int, std::string> m_toggleKeys;
 int m_nextToggleId = 1;
 
 void onToggle(CCObject* sender);
+
+#include "../effects/CrystalRGB.hpp"
+
+CCLabelBMFont* m_header = nullptr;

@@ -1,8 +1,10 @@
 #include "CrystalButton.hpp"
 #include "CrystalPopup.hpp"
 
-CCNode* CrystalButton::create(CCNode* parent) {
-    if (!parent) return nullptr;
+bool CrystalButton::init() {
+    if (!CCNode::init()) {
+        return false;
+    }
 
     auto winSize =
         CCDirector::sharedDirector()->getWinSize();
@@ -15,27 +17,46 @@ CCNode* CrystalButton::create(CCNode* parent) {
         "bigFont.fnt"
     );
 
-    crystal->setScale(0.9f);
     crystal->setColor({85, 205, 255});
+    crystal->setScale(0.85f);
 
     auto button = CCMenuItemSpriteExtra::create(
         crystal,
-        parent,
-        nullptr
+        this,
+        menu_selector(CrystalButton::onOpen)
     );
 
-    // Use a selector through a dedicated menu item
-    button->setTarget(
-        nullptr,
-        nullptr
-    );
+    button->setID("crystal-open-button"_spr);
 
-    menu->setPosition({
+    button->setPosition({0, 0});
+    menu->addChild(button);
+
+    this->addChild(menu);
+
+    this->setPosition({
         winSize.width - 35.f,
         winSize.height - 45.f
     });
 
-    parent->addChild(menu, 100);
+    return true;
+}
 
-    return menu;
+CrystalButton* CrystalButton::create() {
+    auto ret = new CrystalButton();
+
+    if (ret && ret->init()) {
+        ret->autorelease();
+        return ret;
+    }
+
+    CC_SAFE_DELETE(ret);
+    return nullptr;
+}
+
+void CrystalButton::onOpen(CCObject*) {
+    auto popup = CrystalPopup::create();
+
+    if (popup) {
+        popup->show();
+    }
 }

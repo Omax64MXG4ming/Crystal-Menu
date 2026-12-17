@@ -6,10 +6,13 @@ using namespace geode::prelude;
 
 class CrystalPopup : public Popup<> {
 protected:
+    CCNode* m_content = nullptr;
+    int m_currentPage = 0;
+
     bool setup() override;
 
-    void onClose(CCObject*);
-    void onToggle(CCObject* sender);
+    void onCategory(CCObject* sender);
+    void showCategory(int page);
 
     void addToggle(
         const char* title,

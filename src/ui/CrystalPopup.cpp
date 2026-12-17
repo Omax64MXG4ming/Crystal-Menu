@@ -174,10 +174,8 @@ void CrystalPopup::addToggle(
         menu_selector(CrystalPopup::onToggle)
     );
 
-    toggle->setTag(
-        static_cast<int>(
-            std::hash<std::string>{}(key) & 0x7fffffff
-        )
+    toggle->setTag(id);
+m_toggleKeys[id] = key;
     );
 
     toggle->toggle(
@@ -193,8 +191,14 @@ void CrystalPopup::onToggle(CCObject* sender) {
     auto toggle =
         static_cast<CCMenuItemToggler*>(sender);
 
-    log::info(
-        "Crystal Menu toggle changed: {}",
+    auto it = m_toggleKeys.find(toggle->getTag());
+
+    if (it == m_toggleKeys.end()) {
+        return;
+    }
+
+    CrystalConfig::setBool(
+        it->second,
         toggle->isToggled()
     );
 }

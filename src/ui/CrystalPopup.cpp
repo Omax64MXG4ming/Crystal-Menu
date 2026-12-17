@@ -10,19 +10,23 @@ bool CrystalPopup::setup() {
 
     auto size = m_mainLayer->getContentSize();
 
-    auto header = CCLabelBMFont::create(
-        "CRYSTAL MENU",
-        "bigFont.fnt"
-    );
+    m_header = CCLabelBMFont::create(
+    "CRYSTAL MENU",
+    "bigFont.fnt"
+);
 
-    header->setScale(0.45f);
-    header->setColor({85, 205, 255});
-    header->setPosition({
-        size.width / 2,
-        size.height - 28.f
-    });
+m_header->setScale(0.45f);
+m_header->setColor({85, 205, 255});
+m_header->setPosition({
+    size.width / 2,
+    size.height - 28.f
+});
 
-    m_mainLayer->addChild(header);
+m_mainLayer->addChild(m_header);
+
+if (CrystalRGB::isEnabled()) {
+    CrystalRGB::apply(m_header);
+}
 
     // Content container
     m_content = CCNode::create();
@@ -197,8 +201,17 @@ void CrystalPopup::onToggle(CCObject* sender) {
         return;
     }
 
-    CrystalConfig::setBool(
-        it->second,
-        toggle->isToggled()
-    );
+    const auto& key = it->second;
+    const bool enabled = toggle->isToggled();
+
+    CrystalConfig::setBool(key, enabled);
+
+    if (key == "rgb" && m_header) {
+        if (enabled) {
+            CrystalRGB::apply(m_header);
+        }
+        else {
+            CrystalRGB::remove(m_header);
+        }
+    }
 }
